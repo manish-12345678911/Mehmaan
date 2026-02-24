@@ -1,0 +1,96 @@
+*{
+  padding:0px ;
+  margin:0px;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    min-height:100vh;
+}
+.container{
+    flex:1;
+}
+.listinghead{
+    margin-left:5rem;
+}
+.navbar{
+    height:5rem;
+}
+.fa-compass{
+    color: red;
+}
+.nav-link{
+   color: rgb(18, 17, 16)!important
+}
+
+/*footer*/
+.f-info-links{
+    width:100%;
+}
+.info-social{
+    width:100%;
+.f-info-social{
+    font-size:1.5rem;
+}   
+    
+}
+.f-info{
+    background-color:rgb(139, 144, 148);
+    height:5rem;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+     
+}
+.f-info > div:nth-child(2) {
+    flex-basis: 100%;
+}
+.f-info-links a{
+   text-decoration:none;
+   color: black;
+
+}
+.f-info-links a:hover{
+  text-decoration:underline;
+ 
+}
+/* cards */
+.card{
+    border:none!important;
+    margin-bottom:2rem !important ;
+
+}
+
+.card-img-top{
+    border-radius:1rem !important;
+    width: 100% !important;
+    object-fit:cover !important;
+}
+.card-body{
+padding:0 !important;
+}
+.card-text p{
+ font-weight:400 !important;
+}
+.list-ima{
+    text-decoration:none;
+}
+/* cardeffedt */
+.fa-regular{
+    font-size:1.5rem;
+    
+}
+.card-img-overlay:hover{
+    opacity:0.5;
+    background-color:aliceblue;
+}
+/* showimage */
+.show-img{
+    height:30vh;
+}
+.last-bt{
+    display:flex;
+    margin-left:190px;
+}

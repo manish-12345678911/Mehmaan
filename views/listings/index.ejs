@@ -1,0 +1,24 @@
+<%layout("/layouts/boilerplate")%>
+<body>
+    <h3 class="listinghead">All Listings</h3>
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+    <% for(let i=0;i<alllistings.length;i++){ %>
+      <a href="http://localhost:3000/listings/<%=alllistings[i].id%>" class="list-ima">  
+           <div class="col">
+              <div class="card" style="width: 100%;">
+                 <img src="<%= alllistings[i].image.url %>" class="card-img-top " alt="listing image" style="height:20rem">
+                 
+                     <div class="card-img-overlay">
+                     <i class="fa-regular fa-heart"></i>
+                     </div>
+                 <div class="card-body">
+                  <b>  <p class="card-text"><%=alllistings[i].title%></p></b>
+                           &#8377;<%= alllistings[i].price ? alllistings[i].price.toLocaleString("en-IN") : 'N/A' %>/night
+                 </div>
+              </div>
+           </div>
+        </a>
+        <% } %> 
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
