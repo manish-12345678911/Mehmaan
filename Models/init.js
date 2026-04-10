@@ -1,4 +1,5 @@
-const mongoose = require('mongoose');
+const mongoose = require('mongoose');const review = require('./review');
+const Review = require('./review');
 const imageSchema = new mongoose.Schema({
   filename: { type: String, default: "listingimage" },
   url: { 
@@ -23,7 +24,22 @@ const  listingschema= new mongoose.Schema({
   },
   country:{
     type: String
+  },
+  review:[
+    {
+      type:mongoose.Schema.Types.ObjectId,
+      ref:"Review",
+    }
+  ],
+  owner:{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:"User",
   }
 });
+listingschema.post("findOneAndDelete",async(listing)=>{
+  if(listing){
+    await Review.deleteMany({_id:{$in:listing.review}});
+  }
+})
 const Listing=mongoose.model("Listing",listingschema);
 module.exports=Listing;

@@ -6,7 +6,8 @@ const MONGO_URL = 'mongodb://127.0.0.1:27017/Mehmaan';
 
 const insertdata = async () => {
   await Listing.deleteMany({});
-  await Listing.insertMany(data);
+  const initData = data.map((obj) => ({ ...obj, owner: "69c834d1887d59427125f829" }));
+  await Listing.insertMany(initData);
   console.log('data was initialized');
 };
 

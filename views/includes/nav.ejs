@@ -10,7 +10,17 @@
         <a class="nav-link " aria-current="page" href="/">Home</a>
         <a class="nav-link" href="/listings">AllListing</a>
         <a class="nav-link" href="/listings/new">NewListing</a>
+    
       </div>
+       <div class="navbar-nav ms-auto">
+       <%if(!currUser){ %>
+        <a class="nav-link " aria-current="page" href="/signup">signup</a>
+        <a class="nav-link " aria-current="page" href="/login">login</a>
+       <%}%><% if(currUser){%>
+       <a class="nav-link" aria-current="page" href="/logout">logout</a>
+       <% } %>
+      </div>
+
     </div>
   </div>
 </nav>

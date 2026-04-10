@@ -5,18 +5,19 @@ const path=require("path");
 const methodOverride = require('method-override');
 const { count } = require('console');
 const mongoose = require('mongoose');
-const Listing=require("./Models/init.js");
 const data=require("./data.js");
 const ejsmate=require("ejs-mate");
-// console.log(data);
-const { title } = require('process');
+const ExpressError=require("./utils/ExpressError.js")
+const listings=require("./routes/listings.js");
+const review=require("./routes/review.js");
+const session = require('express-session')
+const flash = require('connect-flash');
+const User=require("./Models/user.js"); 
+const passport=require("passport");//passport
+const LocalStrategy=require("passport-local");                                   
+const userrouter=require("./routes/user.js");                                               
+
 let MONGO_URL="mongodb://127.0.0.1:27017/Mehmaan";
-main()
-.then((result)=>{
-    console.log(result)
-}).catch((err)=>{
-    console.log(err);
-});
 async function main() {
   await mongoose.connect(MONGO_URL);
   console.log('Connected to MongoDB');
@@ -26,62 +27,91 @@ async function main() {
 
 // Middleware FIRST
 app.use(express.urlencoded({extended:true}));
-// app.use(express.json());
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname,"public")));
 app.use(express.static(path.join(__dirname,"public/css")));
 app.use(express.static(path.join(__dirname,"public/javascript")));
 app.engine('ejs',ejsmate);
-
 app.set("views",path.join(__dirname,"/views"));
 app.set("view engine","ejs");
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
-});
-//index route
-app.get("/listings",async(req,res)=>{
-    let alllistings= await Listing.find({})
-    res.render("listings/index.ejs",{alllistings});
-})
-//new route
-app.get("/listings/new",(req,res)=>{
-    res.render("listings/new.ejs");
-})
-//create route
-app.post("/listings",async(req,res)=>{
-   let listingData = req.body.listing;
-   if (!listingData.image || !listingData.image.url || listingData.image.url.trim() === " ") {
-     listingData.image = { url: "https://images.unsplash.com/photo-1623334663819-1bb79f9f03f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" };
-   }
-   const newlisting=  new Listing(listingData);
-   await newlisting.save();
-   res.redirect("/listings");
-})
-//delete route
-app.delete("/listings/:id",async(req,res)=>{
-   let {id}=req.params;
-   let listing= await Listing.findByIdAndDelete(id);
-   console.log("this is delete lisings",listing);
-   res.redirect("/listings");
-})
-//edit and update route
-app.get("/listings/:id/edit",async(req,res)=>{
-     let {id}=req.params;
-     const listing= await Listing.findById(id);
-     res.render("listings/edit.ejs",{listing});
-     
-});
-app.put("/listings/:id",async(req,res)=>{
-   let {id}=req.params;
-   await Listing.findByIdAndUpdate(id,{...req.body.listing});
-   res.redirect("/listings");
+
+
+//session implementations
+const sessionOptions={
+    secret:"mysupersecretstring",
+    resave:false,
+    saveUninitialized:true,
+    cookie:{
+        expires:Date.now()+7*24*60*60*1000,
+        maxAge:7*24*60*60*1000,
+        httpOnly:true,
+    }
+}
+app.use(session(sessionOptions));
+app.use(flash());
+  //passport  middleware code
+app.use(passport.initialize());
+app.use(passport.session());
+  //passport strategey code 
+passport.use(new LocalStrategy(User.authenticate()));
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+
+
+
+// Start server only after DB is connected
+main()
+  .then(() => {
+    app.listen(port, () => {
+      console.log(`Example app listening on port ${port}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Failed to connect to MongoDB:", err.message);
+    process.exit(1);
+  });
+
+
+ 
+//flash middlerware for the new listing created
+ app.use((req,res,next)=>{
+   res.locals.success=req.flash("success");
+   res.locals.error=req.flash("error");
+   res.locals.currUser=req.user;
+       next();
+     })
+
+//route mounting for listing and review
+app.use("/listings",listings);
+app.use("/listings/:id/reviews",review);
+app.use("/",userrouter);
+
+//demouser route
+// app.get("/demouser",async(req,res)=>{
+//   let fakeUser=new User({
+//     email:"student@gmail.com",
+//     username:"delta-student",
+//   });
+//   let registeredUser=await User.register(fakeUser,"helloworld");
+//   console.log(registeredUser);
+//   res.send(registeredUser);
+// })
+
+
+
+
+
+
+ //page not found middlerware
+app.use((req,res,next)=>{
+  next(new ExpressError(404,"page Not found"));
 })
 
-//show route
-app.get("/listings/:id",async(req,res)=>{
-  let {id}=req.params;
-  const listing= await Listing.findById(id);
-  console.log(listing);
-  res.render("listings/show.ejs",{listing});
-})
 
+//custom error handler
+app.use((err, req, res, next) => {
+  console.log("this is first middleware");
+let{status=500,message="some error"}=err;
+res.render("listings/error.ejs",{message})
+
+})
