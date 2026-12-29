@@ -7,6 +7,9 @@ const {listingSchema}=require("../Schema.js");
 const {isLoggedIn}=require("../middleware.js");
 const {isOwner}=require("../middleware.js");
 const listingcontroller = require("../controllers/listings.js")
+const multer  = require('multer')
+const {storage}=require("../cloudConfig.js");
+const upload = multer({storage});
 
 
 //joi validation for the  schmea for the listing
@@ -26,12 +29,12 @@ router.get("/",wrapAsync(listingcontroller.index));
 //new route
 router.get("/new",isLoggedIn,listingcontroller.rendernewform);
 //create route
-router.post("/",validateListing,wrapAsync(listingcontroller.createlisting));
+router.post("/",isLoggedIn, upload.single('listing[image]'), validateListing, wrapAsync(listingcontroller.createlisting));
 //delete route
 router.delete("/:id",isLoggedIn,isOwner,wrapAsync(listingcontroller.deletelisings));
 //edit and update route
 router.get("/:id/edit",isLoggedIn,isOwner,wrapAsync(listingcontroller.editlistings));
-router.put("/:id",isLoggedIn,isOwner,validateListing, wrapAsync(listingcontroller.updatelistings));
+router.put("/:id",isLoggedIn,isOwner, upload.single('listing[image]'), validateListing, wrapAsync(listingcontroller.updatelistings));
 //show route
 router.get("/:id",wrapAsync(listingcontroller.showlistings));
 module.exports=router;

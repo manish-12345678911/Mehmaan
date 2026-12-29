@@ -1,79 +1,59 @@
 <%layout("/layouts/boilerplate")%>
-    <br>
-  <div class="row">
-        <div class="col-8 offset-2">
-        <h2>Create a new Listing</h2>
-        <form method="post"action="/listings" class="needs-validation" novalidate >
-              <div class="mb-3">
-              <label for="title" class="form-label">enter the title:</label>
-              <input type="text"placeholder="eneter the title" name="listing[title]" id="title" class="form-control" required>
-                    <div class="valid-feedback">
-                    Looks good!
-                    </div>
-                    <div class="invalid-feedback">
-                    Please write the title.
-                    </div>
-            </div>
 
-             <div class="mb-3">
-              <label for="description" class="form-label">enter the description:</label>
-             <textarea placeholder="eneter the description" name="listing[description]" id="description" class="form-control" required></textarea>
-                     <div class="valid-feedback">
-                    Looks good!
-                    </div>
-                    <div class="invalid-feedback">
-                    Please write the description.
-                    </div>
-            </div>
-     
-             <div class="mb-3">
-             <label for="url" class="form-label">enter the url/link</label>
-             <input type="string"placeholder="enter the url" name="listing[image][url]"id="url" class="form-control"  >
-                        <div class="valid-feedback">
-                     look good url
-                    </div>
-                    <div class="invalid-feedback">
-                    Please enter the url.
-                    </div>
-            </div>
-          <div class="row">
-               <div class="mb-3 col-md-4">
-               <label for="price" class="form-label">enter the price:</label>
-                <input type="number"placeholder="enter the price" name="listing[price]"id="price" class="form-control" required>
-                                  <div class="valid-feedback">
-                    valid price
-                    </div>
-                    <div class="invalid-feedback">
-                    Please enter the price.
-                    </div>
-              </div>
-                <div class="mb-3 col-8">
-               <label for="price" class="form-label">enter the country:</label>
-               <input type="text"placeholder="enter the country"name="listing[country]"id="country" class="form-control" required>
-                          <div class="valid-feedback">
-                    Looks good!
-                    </div>
-                    <div class="invalid-feedback">
-                    Please enter the location.
-                    </div>
-              
-              </div>
-   </div>
-               <div class="mb-3 col-8">
-                <label for="location" class="form-label">enter the location:</label>
-                <input type="text"placeholder="enter the location"name="listing[location]" id="location" class="form-control" required >
-                             <div class="valid-feedback">
-                    Valid Location
-                    </div>
-                    <div class="invalid-feedback">
-                    Please write the Location.
-                    </div>
-              </div>
-                <button type="submit" class="btn btn-primary">sumit the form</button>
-              </form>
-    </div>
-    </div>
+<div class="form-page-wrapper">
+  <div class="form-card">
+    <h2><i class="fa-solid fa-plus-circle" style="color:var(--clr-accent);margin-right:0.5rem;font-size:1.4rem;vertical-align:middle;"></i>New Listing</h2>
+    <p class="form-subtitle">Share your amazing place with the world</p>
 
+    <form method="post" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
 
+      <div class="mb-4">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" placeholder="e.g. Cozy Mountain Cottage" name="listing[title]" id="title" class="form-control" required>
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
 
+      <div class="mb-4">
+        <label for="description" class="form-label">Description</label>
+        <textarea placeholder="Describe your place…" name="listing[description]" id="description" class="form-control" rows="4" required></textarea>
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please write a description.</div>
+      </div>
 
+      <div class="mb-4">
+        <label for="image" class="form-label">Listing Image</label>
+        <input type="file" name="listing[image]" id="image" class="form-control" accept="image/*">
+        <div class="valid-feedback">Image selected!</div>
+        <div class="invalid-feedback">Please upload an image.</div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <label for="price" class="form-label">Price (₹ / night)</label>
+          <input type="number" placeholder="e.g. 3500" name="listing[price]" id="price" class="form-control" required>
+          <div class="valid-feedback">Valid price!</div>
+          <div class="invalid-feedback">Please enter a price.</div>
+        </div>
+        <div class="col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input type="text" placeholder="e.g. India" name="listing[country]" id="country" class="form-control" required>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="location" class="form-label">Location / City</label>
+        <input type="text" placeholder="e.g. Manali, Himachal Pradesh" name="listing[location]" id="location" class="form-control" required>
+        <div class="valid-feedback">Valid location!</div>
+        <div class="invalid-feedback">Please enter a location.</div>
+      </div>
+
+      <hr class="form-divider">
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>Create Listing
+      </button>
+    </form>
+  </div>
+</div>

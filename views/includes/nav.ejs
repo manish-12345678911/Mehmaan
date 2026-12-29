@@ -1,26 +1,34 @@
-<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top">
+<nav class="navbar navbar-expand-md sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></i>
-</a>
+    <a class="navbar-brand" href="/">
+      <i class="fa-regular fa-compass"></i>
+      <span class="brand-text">Mehmaan</span>
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link " aria-current="page" href="/">Home</a>
-        <a class="nav-link" href="/listings">AllListing</a>
-        <a class="nav-link" href="/listings/new">NewListing</a>
-    
-      </div>
-       <div class="navbar-nav ms-auto">
-       <%if(!currUser){ %>
-        <a class="nav-link " aria-current="page" href="/signup">signup</a>
-        <a class="nav-link " aria-current="page" href="/login">login</a>
-       <%}%><% if(currUser){%>
-       <a class="nav-link" aria-current="page" href="/logout">logout</a>
-       <% } %>
+        <a class="nav-link" aria-current="page" href="/"><i class="fa-solid fa-house" style="margin-right:5px;font-size:0.8rem;"></i>Home</a>
+        <a class="nav-link" href="/listings"><i class="fa-solid fa-layer-group" style="margin-right:5px;font-size:0.8rem;"></i>All Listings</a>
+        <a class="nav-link" href="/listings/new"><i class="fa-solid fa-plus" style="margin-right:5px;font-size:0.8rem;"></i>New Listing</a>
       </div>
 
+      <!-- Search Bar -->
+      <form class="nav-search d-flex mx-auto" role="search" action="/listings/search" method="GET">
+        <input class="form-control nav-search-input" type="search" placeholder="Search destinations..." aria-label="Search destination" name="q">
+        <button class="btn nav-search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+
+      <div class="navbar-nav ms-auto">
+        <% if(!currUser){ %>
+          <a class="nav-link" href="/signup">Sign Up</a>
+          <a class="nav-link" href="/login">Log In</a>
+        <% } %>
+        <% if(currUser){ %>
+          <a class="nav-link" href="/logout"><i class="fa-solid fa-right-from-bracket" style="margin-right:5px;font-size:0.8rem;"></i>Logout</a>
+        <% } %>
+      </div>
     </div>
   </div>
 </nav>

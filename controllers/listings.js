@@ -4,18 +4,18 @@ module.exports.index=async(req,res)=>{
     let alllistings= await Listing.find({})
     res.render("listings/index.ejs",{alllistings});
 }
-//render new for creating listings
+//render new form creating listings
 module.exports.rendernewform=(req,res)=>{
 res.render("listings/new.ejs");
 };
 //create new lising after form summit
 module.exports.createlisting=async(req,res,next)=>{
-
-   if (!req.body.listing.image || !req.body.listing.image.url || req.body.listing.image.url.trim() === " ") {
-     req.body.listing.image = { url: "https://images.unsplash.com/photo-1623334663819-1bb79f9f03f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60" };
-   }
-   const newlisting=  new Listing(req.body.listing);
+    console.log(req.file);
+   let url=req.file?req.file.path:"https://images.unsplash.com/photo-1623334663819-1bb79f9f03f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60";
+   let filename=req.file?req.file.filename:"default";
+   const newlisting= new Listing(req.body.listing);
    newlisting.owner=req.user._id;
+   newlisting.image={url,filename};
    await newlisting.save();
    req.flash("success","new listing created");
    res.redirect("/listings");
@@ -38,7 +38,13 @@ module.exports.editlistings=async(req,res)=>{
 //to update after editing the listing data
 module.exports.updatelistings=async(req,res)=>{
    let {id}=req.params;
-   await Listing.findByIdAndUpdate(id,{...req.body.listing});
+   let listing = await Listing.findByIdAndUpdate(id,{...req.body.listing});
+   if(req.file){
+     let url = req.file.path;
+     let filename = req.file.filename;
+     listing.image = {url, filename};
+     await listing.save();
+   }
    req.flash("success","listing updated");
    res.redirect(`/listings/${id}`);
 };

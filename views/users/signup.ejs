@@ -1,41 +1,51 @@
 <%layout("/layouts/boilerplate")%>
-<div class="row"> 
-     <div class="col-8 offset-2">
-          <h2 col-6 offset-3>welcome to Mehmaan</h2>
-          <form method="post"action="/signup" class="needs-validation" novalidate >
-              <div class="mb-3">
-                   <label for="username" class="form-label"> enter the username:</label>
-                   <input type="username"placeholder="eneter the username" name="username" id="username" class="form-control" required>
-                     <div class="valid-feedback">
-                          Looks good!
-                     </div>
-                           <div class="invalid-feedback">
-                              Please write the username.
-                          </div>
-               </div>
 
-               <div class="mb-3">
-                   <label for="email" class="form-label"> enter the email:</label>
-                   <input type="email"placeholder="enter the email" name="email" id="email" class="form-control" required>
-                     <div class="valid-feedback">
-                          Looks good!
-                     </div>
-                           <div class="invalid-feedback">
-                              Please write the email.
-                          </div>
-               </div>
+<div class="auth-container">
+  <div class="auth-video-panel">
+    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2000&auto=format&fit=crop" alt="Resort Pool">
+    <div class="auth-video-overlay"></div>
+    <div class="auth-video-content">
+      <h3>Join Mehmaan Today</h3>
+      <p>Unlock exclusive deals and handpicked destinations.</p>
+    </div>
+  </div>
+  
+  <div class="auth-form-panel">
+    <div class="form-card">
+      <h2>Join Mehmaan</h2>
+      <p class="form-subtitle">Create your account and start exploring unique stays</p>
 
-               <div class="mb-3">
-                   <label for="password" class="form-label"> enter the password:</label>
-                   <input type="password"placeholder="eneter the password" name="password" id="password" class="form-control" required>
-                     <div class="valid-feedback">
-                          Looks good!
-                     </div>
-                           <div class="invalid-feedback">
-                              Please provide the password.
-                          </div>
-               </div>
-           <button class="btn btn-success">sumit</button>
-               </form>
-     </div>
+      <form method="post" action="/signup" class="needs-validation" novalidate>
+        <div class="mb-4">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" placeholder="Choose a username" name="username" id="username" class="form-control" required>
+          <div class="valid-feedback">Great choice!</div>
+          <div class="invalid-feedback">Please enter a username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" placeholder="you@example.com" name="email" id="email" class="form-control" required>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" placeholder="Create a strong password" name="password" id="password" class="form-control" required>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a password.</div>
+        </div>
+
+        <hr class="form-divider">
+        <button class="btn btn-primary w-100" type="submit">
+          <i class="fa-solid fa-user-plus" style="margin-right:8px;"></i>Create Account
+        </button>
+
+        <p style="text-align:center;margin-top:1.2rem;font-size:0.88rem;color:var(--clr-muted);">
+          Already have an account? <a href="/login" style="color:var(--clr-accent-2);text-decoration:none;font-weight:600;">Log In</a>
+        </p>
+      </form>
+    </div>
+  </div>
 </div>

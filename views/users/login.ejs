@@ -1,29 +1,44 @@
 <%layout("/layouts/boilerplate")%>
-<div class="row"> 
-     <div class="col-8 offset-2">
-          <h2 col-6 offset-3>welcome to Mehmaan</h2>
-          <form method="post"action="/login" class="needs-validation" novalidate >
-              <div class="mb-3">
-                   <label for="username" class="form-label"> enter the username:</label>
-                   <input type="username"placeholder="eneter the username" name="username" id="username" class="form-control" required>
-                     <div class="valid-feedback">
-                          Looks good!
-                     </div>
-                           <div class="invalid-feedback">
-                              Please write the username.
-                          </div>
-               </div>
-               <div class="mb-3">
-                   <label for="password" class="form-label"> enter the password:</label>
-                   <input type="password"placeholder="eneter the password" name="password" id="password" class="form-control" required>
-                     <div class="valid-feedback">
-                          Looks good!
-                     </div>
-                           <div class="invalid-feedback">
-                              Please provide the password.
-                          </div>
-               </div>
-           <button class="btn btn-success">sumit</button>
-               </form>
-     </div>
+
+<div class="auth-container">
+  <div class="auth-video-panel">
+    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=2000&auto=format&fit=crop" alt="Luxury Hotel Stay">
+    <div class="auth-video-overlay"></div>
+    <div class="auth-video-content">
+      <h3>Discover Your Next Stay</h3>
+      <p>Seamless booking, unforgettable experiences.</p>
+    </div>
+  </div>
+  
+  <div class="auth-form-panel">
+    <div class="form-card">
+      <h2>Welcome back</h2>
+      <p class="form-subtitle">Sign in to your Mehmaan account</p>
+
+      <form method="post" action="/login" class="needs-validation" novalidate>
+        <div class="mb-4">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" placeholder="Enter your username" name="username" id="username" class="form-control" required>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" placeholder="Enter your password" name="password" id="password" class="form-control" required>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <hr class="form-divider">
+        <button class="btn btn-primary w-100" type="submit">
+          <i class="fa-solid fa-right-to-bracket" style="margin-right:8px;"></i>Log In
+        </button>
+
+        <p style="text-align:center;margin-top:1.2rem;font-size:0.88rem;color:var(--clr-muted);">
+          Don't have an account? <a href="/signup" style="color:var(--clr-accent-2);text-decoration:none;font-weight:600;">Sign Up</a>
+        </p>
+      </form>
+    </div>
+  </div>
 </div>

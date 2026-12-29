@@ -6,9 +6,23 @@ const MONGO_URL = 'mongodb://127.0.0.1:27017/Mehmaan';
 
 const insertdata = async () => {
   await Listing.deleteMany({});
-  const initData = data.map((obj) => ({ ...obj, owner: "69c834d1887d59427125f829" }));
+  let initData = data.map((obj) => ({ ...obj, owner: "69c834d1887d59427125f829" }));
+  
+  // Generate 100 more random listings
+  const extraListings = [];
+  for (let i = 0; i < 100; i++) {
+    const randomListing = initData[Math.floor(Math.random() * initData.length)];
+    extraListings.push({
+      ...randomListing,
+      title: `${randomListing.title} ${i + 1}`,
+      price: randomListing.price + Math.floor(Math.random() * 500)
+    });
+  }
+  
+  initData = initData.concat(extraListings);
+  
   await Listing.insertMany(initData);
-  console.log('data was initialized');
+  console.log(`data was initialized with ${initData.length} listings`);
 };
 
 async function main() {

@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const app = express();
 const port = 3000;
@@ -11,15 +12,18 @@ const ExpressError=require("./utils/ExpressError.js")
 const listings=require("./routes/listings.js");
 const review=require("./routes/review.js");
 const session = require('express-session')
+const MongoStore = require('connect-mongo').default;
 const flash = require('connect-flash');
 const User=require("./Models/user.js"); 
 const passport=require("passport");//passport
 const LocalStrategy=require("passport-local");                                   
-const userrouter=require("./routes/user.js");                                               
+const userrouter=require("./routes/user.js");    
 
-let MONGO_URL="mongodb://127.0.0.1:27017/Mehmaan";
+                                
+// let MONGO_URL="mongodb://127.0.0.1:27017/Mehmaan";
+const db_url=process.env.ATLAS_DB_URL;
 async function main() {
-  await mongoose.connect(MONGO_URL);
+  await mongoose.connect(db_url);
   console.log('Connected to MongoDB');
 }
 
@@ -35,9 +39,19 @@ app.engine('ejs',ejsmate);
 app.set("views",path.join(__dirname,"/views"));
 app.set("view engine","ejs");
 
-
+const store=MongoStore.create({
+mongoUrl:db_url,
+crypto:{
+  secret:"mysupersecretstring"
+},
+touchAfter:24*3600,
+})
+store.on("error",(err)=>{
+  console.log("error in the mongostore",err);
+})
 //session implementations
 const sessionOptions={
+    store:store,
     secret:"mysupersecretstring",
     resave:false,
     saveUninitialized:true,
@@ -47,6 +61,7 @@ const sessionOptions={
         httpOnly:true,
     }
 }
+
 app.use(session(sessionOptions));
 app.use(flash());
   //passport  middleware code
