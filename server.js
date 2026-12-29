@@ -22,6 +22,10 @@ const userrouter=require("./routes/user.js");
                                 
 // let MONGO_URL="mongodb://127.0.0.1:27017/Mehmaan";
 const db_url=process.env.ATLAS_DB_URL;
+const sessionSecret=process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET environment variable is required");
+}
 async function main() {
   await mongoose.connect(db_url);
   console.log('Connected to MongoDB');
@@ -42,7 +46,7 @@ app.set("view engine","ejs");
 const store=MongoStore.create({
 mongoUrl:db_url,
 crypto:{
-  secret:"mysupersecretstring"
+  secret:sessionSecret
 },
 touchAfter:24*3600,
 })
@@ -52,7 +56,7 @@ store.on("error",(err)=>{
 //session implementations
 const sessionOptions={
     store:store,
-    secret:"mysupersecretstring",
+    secret:sessionSecret,
     resave:false,
     saveUninitialized:true,
     cookie:{
